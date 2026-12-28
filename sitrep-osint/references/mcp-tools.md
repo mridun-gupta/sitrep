@@ -64,7 +64,7 @@ higher means more *independent* corroboration, not just more noise.
 ## sitrep_markets
 
 `[{symbol, name, price, change24h?, unit, kind: crypto|index|commodity|fx}]` —
-CoinGecko + stooq closes.
+CoinGecko; stooq index closes only when that provider answers.
 
 ## sitrep_brief
 
