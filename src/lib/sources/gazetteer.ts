@@ -221,6 +221,18 @@ const COUNTRIES: Record<string, [number, number]> = {
   kosovo: [42.6, 20.9], romania: [46.0, 25.0], hungary: [47.0, 19.5],
   netherlands: [52.2, 5.3], belgium: [50.6, 4.7], switzerland: [46.8, 8.2],
   'north atlantic': [50.0, -35.0],
+  cuba: [21.5, -79.5], honduras: [14.8, -86.6], guatemala: [15.5, -90.3],
+  nicaragua: [12.9, -85.2], bolivia: [-17.0, -65.0], canada: [56.0, -106.0],
+  'dominican republic': [19.0, -70.7], morocco: [32.0, -6.0], algeria: [28.0, 2.6],
+  tunisia: [34.0, 9.5], kenya: [0.2, 37.9], uganda: [1.3, 32.3], chad: [15.5, 19.0],
+  cameroon: [5.7, 12.7], rwanda: [-2.0, 29.9], eritrea: [15.3, 39.0],
+  zimbabwe: [-19.0, 29.8], angola: [-12.3, 17.5], tanzania: [-6.4, 35.0],
+  jordan: [31.2, 36.5], qatar: [25.3, 51.2], kuwait: [29.3, 47.6], oman: [21.0, 56.0],
+  vietnam: [16.0, 107.8], malaysia: [4.2, 102.0], cambodia: [12.6, 105.0],
+  bangladesh: [23.7, 90.3], nepal: [28.4, 84.1], 'sri lanka': [7.9, 80.8],
+  kazakhstan: [48.0, 67.0], portugal: [39.6, -8.0], ireland: [53.2, -8.0],
+  denmark: [56.0, 9.5], bulgaria: [42.7, 25.5], croatia: [45.1, 15.2],
+  cyprus: [35.1, 33.4], 'new zealand': [-41.0, 174.0],
 };
 
 interface IndexedPlace {

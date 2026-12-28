@@ -1,12 +1,13 @@
 # Feature Guide
 
-> **Last updated:** 2026-10-19 · **Authors:** mridun-gupta & Devin (AI-assisted)
+> **Last updated:** 2026-12-28 23:05 IST · **Authors:** mridun-gupta, Devin & Claude (AI-assisted)
 
 
 ## What Sitrep does, and how sure you should be of it
 
 **Merged wire.** Headlines from BBC, Al Jazeera, The Guardian, DW, France24,
 NPR, UN News and ReliefWeb updates, merged with GDELT's global article crawl.
+Headlines that name a place also appear on the map.
 Each item keeps its source label — provenance is always visible.
 
 **Geolocated event map.** Earthquakes (USGS), natural events (NASA EONET),

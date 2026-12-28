@@ -6,7 +6,7 @@
  *  - response size caps (a misbehaving upstream can't blow up memory)
  */
 
-const UA = 'sitrep/0.1 (+https://github.com/your-org/sitrep; open-source OSINT dashboard)';
+const UA = 'sitrep/0.1 (+https://github.com/mridun-gupta/sitrep; open-source OSINT dashboard)';
 const DEFAULT_TIMEOUT = 15_000;
 const MAX_BYTES = 4 * 1024 * 1024; // 4 MB hard cap per response
 

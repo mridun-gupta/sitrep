@@ -1,6 +1,6 @@
 # API Reference
 
-> **Last updated:** 2026-10-19 · **Authors:** mridun-gupta & Devin (AI-assisted)
+> **Last updated:** 2026-12-28 23:05 IST · **Authors:** mridun-gupta, Devin & Claude (AI-assisted)
 
 
 Base: `GET /api/v1`. Full machine-readable spec: `GET /api/v1/openapi.json`.
@@ -12,7 +12,7 @@ version with examples.
 
 ```bash
 curl 'https://<host>/api/v1/events?category=conflict&minSeverity=medium&hours=24'
-curl 'https://<host>/api/v1/news?q=taiwan&limit=20'
+curl 'https://<host>/api/v1/news?q=taiwan&limit=20'   # q=cuba%7Ciran matches either
 curl 'https://<host>/api/v1/earthquakes?minMag=5'
 curl 'https://<host>/api/v1/hotspots?limit=10'
 curl 'https://<host>/api/v1/brief'

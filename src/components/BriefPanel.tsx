@@ -54,7 +54,7 @@ export function BriefPanel({
           </p>
           <p className="mt-1 font-mono text-[10px] text-ink-3">
             generated {timeAgo(brief.generatedAt)} ago
-            {brief.mode === 'deterministic' && ' · set AI_* envs for LLM briefs'}
+            {brief.mode === 'deterministic' && ' · rule-based summary'}
           </p>
           {brief.sections.map((s) => (
             <div key={s.title} className="mt-3">

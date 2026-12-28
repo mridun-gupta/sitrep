@@ -6,6 +6,20 @@ this project adheres to [Semantic Versioning](https://semver.org).
 
 ## Unreleased
 
+### Fixed (2026-12-28)
+- News headlines with a recognised place now appear as map events, so conflict
+  and political news still shows when GDELT is unavailable.
+- Ongoing GDACS alerts and IODA outages are dated by their latest update, not
+  their start, so they no longer drop out of the 48-hour view.
+- The brief ranks conflict and humanitarian items above routine alerts, lists
+  at most two priority items per source and no longer repeats place names.
+- News search accepts `a|b` in REST and MCP; MCP also searches summaries.
+- `/llms.txt` is served (the file moved to `public/`).
+- Rate limiting no longer trusts a client-supplied `x-forwarded-for` prefix.
+- The convergence panel no longer shows a loading skeleton until the first poll.
+- Upstream User-Agent points at the real repository.
+- Dependencies updated (Next 16.5.3, React 19.3.1); `npm audit` is clean.
+
 ### Fixed (2026-10-19 — follow-up)
 - **Map center collapse (the real "blank center" root cause).** MapLibre's
   unlayered `.maplibregl-map { position: relative }` beat Tailwind v4's

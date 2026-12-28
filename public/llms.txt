@@ -1,0 +1,48 @@
+# Sitrep
+
+> **Last updated:** 2026-10-19 · **Authors:** mridun-gupta & Devin (AI-assisted)
+
+
+> Open-source, self-hostable global situation-awareness console. Merges free
+> public feeds (GDELT, USGS, NASA EONET, GDACS, NWS alerts, military ADS-B,
+> NOAA SWPC space weather, IODA outages, WHO, international RSS, markets)
+> into a map, wire, convergence hotspots, tension index and AI situation
+> briefs. Keyed upgrades: NewsAPI, ACLED, ReliefWeb, NASA FIRMS. AGPL-3.0.
+
+## For agents — start here
+
+- [Agent guide](https://github.com/mridun-gupta/sitrep/blob/main/docs/ai/agent-guide.md) — how to consume Sitrep: endpoints, tool names, degradation rules
+- [API contracts](https://github.com/mridun-gupta/sitrep/blob/main/docs/ai/api-contracts.md) — normative field-level schemas, envelope, error shapes
+- [MCP server](https://github.com/mridun-gupta/sitrep/blob/main/docs/ai/mcp.md) — `/mcp` tools: sitrep_events, sitrep_news, sitrep_earthquakes, sitrep_hotspots, sitrep_signals, sitrep_markets, sitrep_brief
+- [OpenAPI 3.1 spec](https://github.com/mridun-gupta/sitrep/blob/main/src/lib/openapi-spec.ts) — served live at `/api/v1/openapi.json`
+- Agent-tier program docs: [prd](https://github.com/mridun-gupta/sitrep/blob/main/docs/ai/prd.md) · [trd](https://github.com/mridun-gupta/sitrep/blob/main/docs/ai/trd.md) · [executed](https://github.com/mridun-gupta/sitrep/blob/main/docs/ai/executed.md) · [architecture](https://github.com/mridun-gupta/sitrep/blob/main/docs/ai/architecture.md) · [knowledge-base](https://github.com/mridun-gupta/sitrep/blob/main/docs/ai/knowledge-base.md) — machine-readable YAML summaries
+
+## Engineering
+
+- Program docs: [PRD](https://github.com/mridun-gupta/sitrep/blob/main/docs/technical/prd.md) · [TRD](https://github.com/mridun-gupta/sitrep/blob/main/docs/technical/trd.md) · [EXECUTED](https://github.com/mridun-gupta/sitrep/blob/main/docs/technical/executed.md) · [knowledge-base](https://github.com/mridun-gupta/sitrep/blob/main/docs/technical/knowledge-base.md)
+- [Architecture](https://github.com/mridun-gupta/sitrep/blob/main/docs/technical/architecture.md) — pipeline, module map, caching, known constraints
+- [API reference](https://github.com/mridun-gupta/sitrep/blob/main/docs/technical/api-reference.md) — human-readable endpoint docs
+- [Data sources](https://github.com/mridun-gupta/sitrep/blob/main/docs/technical/data-sources.md) — upstream inventory, vetting, adding a source
+- [Configuration](https://github.com/mridun-gupta/sitrep/blob/main/docs/technical/configuration.md) — every env var; app runs with zero
+- [Deployment](https://github.com/mridun-gupta/sitrep/blob/main/docs/technical/deployment.md) — Vercel, Docker, Railway/Render, bare Node
+- [Security model](https://github.com/mridun-gupta/sitrep/blob/main/docs/technical/security.md) — threat model, RLS, rate limits, limitations
+- [Development](https://github.com/mridun-gupta/sitrep/blob/main/docs/technical/development.md) — commands, conventions, testing approach
+- [Supabase](https://github.com/mridun-gupta/sitrep/blob/main/docs/technical/supabase.md) — optional persistence schema and RLS
+
+## Product docs
+
+- [User guide](https://github.com/mridun-gupta/sitrep/blob/main/docs/non-technical/guide.md) — console walkthrough
+- [Features](https://github.com/mridun-gupta/sitrep/blob/main/docs/non-technical/features.md) — what it does and doesn't do
+- [FAQ](https://github.com/mridun-gupta/sitrep/blob/main/docs/non-technical/faq.md)
+- Non-technical program docs: [prd](https://github.com/mridun-gupta/sitrep/blob/main/docs/non-technical/prd.md) · [trd](https://github.com/mridun-gupta/sitrep/blob/main/docs/non-technical/trd.md) · [executed](https://github.com/mridun-gupta/sitrep/blob/main/docs/non-technical/executed.md) · [architecture](https://github.com/mridun-gupta/sitrep/blob/main/docs/non-technical/architecture.md) · [knowledge-base](https://github.com/mridun-gupta/sitrep/blob/main/docs/non-technical/knowledge-base.md)
+- [Layman intro](https://github.com/mridun-gupta/sitrep/blob/main/docs/layman/what-is-sitrep.md) — plain-language explanation
+- [Reading the map](https://github.com/mridun-gupta/sitrep/blob/main/docs/layman/reading-the-map.md)
+- [Glossary](https://github.com/mridun-gupta/sitrep/blob/main/docs/layman/glossary.md)
+- Layman program docs: [prd](https://github.com/mridun-gupta/sitrep/blob/main/docs/layman/prd.md) · [trd](https://github.com/mridun-gupta/sitrep/blob/main/docs/layman/trd.md) · [executed](https://github.com/mridun-gupta/sitrep/blob/main/docs/layman/executed.md) · [architecture](https://github.com/mridun-gupta/sitrep/blob/main/docs/layman/architecture.md) · [knowledge-base](https://github.com/mridun-gupta/sitrep/blob/main/docs/layman/knowledge-base.md)
+
+## Repo conventions
+
+- Security-audit skill: `.devin/skills/security-audit/SKILL.md`
+- Source-vetting skill: `.devin/skills/osint-source-vetting/SKILL.md`
+- Knowledge-base skill: `.devin/skills/knowledge-base/SKILL.md`
+- Changelog: `CHANGELOG.md` · Contributing: `CONTRIBUTING.md` · Security: `SECURITY.md`

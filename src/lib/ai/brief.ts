@@ -65,7 +65,8 @@ export async function generateBrief(
 // ── AI mode ─────────────────────────────────────────────────────────────
 
 async function aiBrief(events: SitrepEvent[], news: NewsItem[]) {
-  const eventLines = events
+  const eventLines = [...events]
+    .sort(byPriority)
     .slice(0, 25)
     .map((e) => `- [${e.category}/${e.severity}] ${e.title} (${e.location?.name ?? 'unlocated'})`)
     .join('\n');
@@ -137,26 +138,29 @@ function deterministicBrief(events: SitrepEvent[], news: NewsItem[]) {
     const m = Math.round((now - new Date(iso).getTime()) / 60_000);
     return m < 60 ? `${m}m` : m < 1440 ? `${Math.round(m / 60)}h` : `${Math.round(m / 1440)}d`;
   };
-  const line = (e: SitrepEvent) =>
-    `${e.title}${e.location?.name ? ` — ${e.location.name}` : ''} (${e.sourceLabel}, ${age(e.time)} ago)`;
+  const line = (e: SitrepEvent) => `${titled(e)} (${e.sourceLabel}, ${age(e.time)} ago)`;
 
-  const bySev = [...events].sort(
-    (a, b) => sevRank(b.severity) - sevRank(a.severity) || b.time.localeCompare(a.time),
-  );
+  const bySev = [...events].sort(byPriority);
   // Stale sources can surface old items — the headline must be recent.
   const FRESH_MS = 72 * 3600_000;
   const fresh = bySev.filter((e) => now - new Date(e.time).getTime() < FRESH_MS);
   const lead = fresh[0] ?? bySev[0];
   const headline = lead
-    ? truncate(
-        `${lead.title}${lead.location?.name ? ` — ${lead.location.name}` : ''} · ${events.length} events tracked`,
-        220,
-      )
+    ? truncate(`${titled(lead)} · ${events.length} events tracked`, 220)
     : 'No significant events in the current window';
 
   const sections: { title: string; points: string[] }[] = [];
 
-  const critHigh = fresh.filter((e) => sevRank(e.severity) >= sevRank('high')).slice(0, 5);
+  // At most two per source, so one busy feed (US weather) can't fill the list.
+  const perSource = new Map<string, number>();
+  const critHigh = fresh
+    .filter((e) => sevRank(e.severity) >= sevRank('high'))
+    .filter((e) => {
+      const n = (perSource.get(e.source) ?? 0) + 1;
+      perSource.set(e.source, n);
+      return n <= 2;
+    })
+    .slice(0, 5);
   if (critHigh.length) {
     sections.push({ title: 'Priority developments', points: critHigh.map(line) });
   }
@@ -194,6 +198,23 @@ function deterministicBrief(events: SitrepEvent[], news: NewsItem[]) {
   }
 
   return { headline, sections };
+}
+
+/** Severity first, weighted so conflict and humanitarian news outrank routine alerts. */
+const CATEGORY_WEIGHT: Partial<Record<SitrepEvent['category'], number>> = {
+  conflict: 15, humanitarian: 6, health: 6, political: 5, cyber: 4,
+  infrastructure: 3, disaster: 2, environment: 1,
+};
+
+function byPriority(a: SitrepEvent, b: SitrepEvent) {
+  const score = (e: SitrepEvent) => sevRank(e.severity) * 10 + (CATEGORY_WEIGHT[e.category] ?? 0);
+  return score(b) - score(a) || b.time.localeCompare(a.time);
+}
+
+/** Title plus place, unless the title already names it (NWS titles do). */
+function titled(e: SitrepEvent) {
+  const place = e.location?.name;
+  return place && !e.title.includes(place) ? `${e.title} — ${place}` : e.title;
 }
 
 function sevRank(s: string) {

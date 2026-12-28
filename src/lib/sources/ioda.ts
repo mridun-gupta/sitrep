@@ -2,6 +2,7 @@ import { stableId } from '../geo';
 import { countryCentroid } from './gazetteer';
 import type { Severity, SitrepEvent } from '../types';
 import { fetchJson } from './http';
+import { latestTime } from './time';
 
 /**
  * IODA (Internet Outage Detection and Analysis, Georgia Tech) —
@@ -74,7 +75,8 @@ export async function fetchIoda(): Promise<SitrepEvent[]> {
       location: centroid
         ? { lat: centroid.lat, lon: centroid.lon, name: centroid.name, country: centroid.name }
         : undefined,
-      time: new Date(e.start * 1000).toISOString(),
+      // An outage is current until it ends, not only when it began.
+      time: latestTime([(e.start + e.duration) * 1000]),
       tags: ['internet-outage', e.datasource],
       metrics: { score: e.score, durationSec: e.duration },
     });

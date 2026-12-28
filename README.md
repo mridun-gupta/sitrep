@@ -84,7 +84,7 @@ Every env var is optional — see [.env.example](.env.example) and
 - **REST**: `GET /api/v1/events?category=disaster&minSeverity=medium` —
   spec at `/api/v1/openapi.json`.
 - Start with [docs/ai/agent-guide.md](docs/ai/agent-guide.md); root
-  [llms.txt](llms.txt) is the machine-readable index.
+  [llms.txt](public/llms.txt) is the machine-readable index.
 
 ## Documentation
 

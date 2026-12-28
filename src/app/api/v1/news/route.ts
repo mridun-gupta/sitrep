@@ -1,6 +1,7 @@
 import { fail, limited, ok, options } from '@/lib/api';
 import { NewsQuery, parseQuery } from '@/lib/params';
 import { getNews } from '@/lib/sources/aggregator';
+import { matchesQuery } from '@/lib/search';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -14,13 +15,12 @@ export async function GET(req: Request) {
 
   const news = await getNews();
   const cutoff = Date.now() - q.hours * 3600_000;
-  const needle = q.q?.toLowerCase();
 
   const filtered = news.filter(
     (n) =>
       (!q.topic || n.topics.includes(q.topic)) &&
       (!q.source || n.source === q.source || n.sourceLabel.toLowerCase() === q.source.toLowerCase()) &&
-      (!needle || n.title.toLowerCase().includes(needle) || n.summary?.toLowerCase().includes(needle)) &&
+      matchesQuery(q.q, n.title, n.summary) &&
       new Date(n.published).getTime() >= cutoff,
   );
 

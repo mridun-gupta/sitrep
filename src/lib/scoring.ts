@@ -12,7 +12,7 @@ const CATEGORY_KEYWORDS: Record<Exclude<EventCategory, 'environment'>, string[]>
   conflict: [
     'airstrike', 'air strike', 'missile', 'shelling', 'artillery', 'drone strike',
     'killed', 'casualties', 'militia', 'insurgent', 'offensive', 'ceasefire',
-    'armed clash', 'shooting', 'bombing', 'explosion', 'hostage', 'terror',
+    'military strike', 'strikes on', 'strike on', 'attack on', 'armed clash', 'shooting', 'bombing', 'explosion', 'hostage', 'terror',
     'troops', 'war ', 'warfare', 'front line', 'invasion', 'rebels',
   ],
   disaster: [

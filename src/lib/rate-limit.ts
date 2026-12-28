@@ -52,8 +52,10 @@ export function rateLimit(key: string, limit: number, windowMs = WINDOW_MS): Rat
 }
 
 export function clientKey(req: Request): string {
-  // x-forwarded-for is set by Vercel/proxies; fall back to a generic bucket
-  // so a missing header never grants unlimited requests.
-  const fwd = req.headers.get('x-forwarded-for');
-  return fwd?.split(',')[0]?.trim() || 'unknown';
+  // Clients can prepend anything to x-forwarded-for, so trust the platform's
+  // own header first, then the entry the nearest proxy appended (the last one).
+  // With no proxy in front, the header is still client-controlled.
+  const vercel = req.headers.get('x-vercel-forwarded-for');
+  const fwd = vercel ?? req.headers.get('x-forwarded-for');
+  return fwd?.split(',').at(-1)?.trim() || 'unknown';
 }

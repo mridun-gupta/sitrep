@@ -1,6 +1,6 @@
 # API Contracts
 
-> **Last updated:** 2026-10-19 · **Authors:** mridun-gupta & Devin (AI-assisted)
+> **Last updated:** 2026-12-28 23:05 IST · **Authors:** mridun-gupta, Devin & Claude (AI-assisted)
 
 `GET /api/v1/*` — JSON, CORS `*`, no auth for reads. All responses share the
 envelope:
@@ -33,7 +33,7 @@ Params: `category` ∈ `conflict|disaster|humanitarian|political|economic|cyber|
 
 ### `GET /news`
 Merged wire (RSS feeds + GDELT + NewsAPI when keyed).
-Params: `topic` (category), `source` (feed id or label), `q` (substring match on title+summary), `hours`, `limit` ≤300 (default 80).
+Params: `topic` (category), `source` (feed id or label), `q` (substring match on title+summary; `a|b` matches either term), `hours`, `limit` ≤300 (default 80).
 
 ### `GET /earthquakes`
 USGS subset of events. Params: `minMag` (0–10), `hours`, `limit`.
