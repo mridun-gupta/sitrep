@@ -1,6 +1,6 @@
 # Knowledge base — docs/ai index
 
-> **Last updated:** 2026-10-19 · **Authors:** mridun-gupta & Devin (AI-assisted)
+> **Last updated:** 2026-12-28 23:05 IST · **Authors:** mridun-gupta, Devin & Claude (AI-assisted)
 
 Machine/agent entry point for Sitrep.
 
