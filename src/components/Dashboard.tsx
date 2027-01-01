@@ -26,6 +26,9 @@ import { Ticker } from './Ticker';
 // MapLibre is browser-only — no SSR.
 const GlobalMap = dynamic(() => import('./GlobalMap'), { ssr: false });
 
+const VIEWS = ['map', 'brief', 'wire', 'hotspots'] as const;
+type View = (typeof VIEWS)[number];
+
 export interface InitialData {
   events: SitrepEvent[];
   hotspots: HotspotSlim[];
@@ -39,6 +42,8 @@ export interface InitialData {
 
 export function Dashboard({ initial }: { initial: InitialData }) {
   const [statusOpen, setStatusOpen] = useState(false);
+  const [view, setView] = useState<View>('map'); // narrow screens only
+  const show = (v: View) => (view === v ? 'block' : 'hidden');
   const [flyTo, setFlyTo] = useState<{ lat: number; lon: number; zoom?: number } | null>(null);
 
   // ── Live polling (initial data already rendered by the server) ──
@@ -104,19 +109,20 @@ export function Dashboard({ initial }: { initial: InitialData }) {
 
   const fly = useCallback((lat: number, lon: number, zoom = 4) => {
     setFlyTo({ lat, lon, zoom });
+    setView('map');
   }, []);
 
   return (
-    <div className="grid h-screen grid-rows-[40px_minmax(0,1fr)_28px] bg-bg">
+    <div className="grid h-dvh grid-rows-[40px_minmax(0,1fr)_28px] bg-bg">
       <Header
         eventCount={events.data.length}
         degradedCount={degraded}
         onOpenStatus={() => setStatusOpen(true)}
       />
 
-      {/* Desktop console grid: wire | map | intel */}
-      <main className="hidden min-h-0 grid-cols-[300px_minmax(0,1fr)_320px] lg:grid">
-        <div className="min-h-0 border-r border-edge">
+      {/* One set of panels: a three-column console on wide screens, tabs below. */}
+      <main className="flex min-h-0 flex-col lg:grid lg:grid-cols-[300px_minmax(0,1fr)_320px]">
+        <div className={`min-h-0 flex-1 border-edge lg:block lg:border-r ${show('wire')}`}>
           <NewsPanel
             items={news.data}
             loading={news.refreshedAt === null}
@@ -125,7 +131,7 @@ export function Dashboard({ initial }: { initial: InitialData }) {
           />
         </div>
 
-        <div className="min-h-0 min-w-0">
+        <div className={`min-h-0 min-w-0 flex-1 lg:block ${show('map')}`}>
           <GlobalMap
             events={events.data}
             signals={signals.data}
@@ -134,8 +140,12 @@ export function Dashboard({ initial }: { initial: InitialData }) {
           />
         </div>
 
-        <div className="grid min-h-0 grid-rows-[1.35fr_1fr_172px] border-l border-edge">
-          <div className="min-h-0 border-b border-edge">
+        <div
+          className={`min-h-0 flex-1 flex-col border-edge lg:grid lg:grid-rows-[1.35fr_1fr_172px] lg:border-l ${
+            view === 'brief' || view === 'hotspots' ? 'flex' : 'hidden'
+          }`}
+        >
+          <div className={`min-h-0 flex-1 border-b border-edge lg:block ${show('brief')}`}>
             <BriefPanel
               brief={brief.data}
               loading={brief.refreshedAt === null}
@@ -143,7 +153,7 @@ export function Dashboard({ initial }: { initial: InitialData }) {
               onRefresh={brief.refresh}
             />
           </div>
-          <div className="min-h-0 border-b border-edge">
+          <div className={`min-h-0 flex-1 border-edge lg:block lg:border-b ${show('hotspots')}`}>
             <IntelPanel
               hotspots={hotspots.data}
               signals={signals.data}
@@ -151,49 +161,25 @@ export function Dashboard({ initial }: { initial: InitialData }) {
               onFlyTo={fly}
             />
           </div>
-          <div className="min-h-0">
+          <div className={`h-[172px] shrink-0 lg:block lg:h-auto lg:min-h-0 ${show('brief')}`}>
             <MarketsPanel quotes={markets.data} loading={markets.refreshedAt === null} />
           </div>
         </div>
-      </main>
 
-      {/* Mobile / small screens: map on top, everything else stacks */}
-      <main className="scroll-slim min-h-0 overflow-y-auto lg:hidden">
-        <div className="h-[52vh] border-b border-edge">
-          <GlobalMap
-            events={events.data}
-            signals={signals.data}
-            hotspots={hotspots.data}
-            flyTo={flyTo}
-          />
-        </div>
-        <div className="h-[360px] border-b border-edge">
-          <BriefPanel
-            brief={brief.data}
-            loading={brief.refreshedAt === null}
-            error={brief.error}
-            onRefresh={brief.refresh}
-          />
-        </div>
-        <div className="h-[340px] border-b border-edge">
-          <IntelPanel
-            hotspots={hotspots.data}
-            signals={signals.data}
-            loading={hotspots.refreshedAt === null}
-            onFlyTo={fly}
-          />
-        </div>
-        <div className="h-[500px] border-b border-edge">
-          <NewsPanel
-            items={news.data}
-            loading={news.refreshedAt === null}
-            watchlists={watchlists}
-            onAddWatch={addWatch}
-          />
-        </div>
-        <div className="h-[220px]">
-          <MarketsPanel quotes={markets.data} loading={markets.refreshedAt === null} />
-        </div>
+        <nav aria-label="Panels" className="grid shrink-0 grid-cols-4 border-t border-edge bg-panel lg:hidden">
+          {VIEWS.map((v) => (
+            <button
+              key={v}
+              onClick={() => setView(v)}
+              aria-pressed={view === v}
+              className={`h-11 font-mono text-xs tracking-wide capitalize ${
+                view === v ? 'bg-accent/10 text-accent' : 'text-ink-3'
+              }`}
+            >
+              {v}
+            </button>
+          ))}
+        </nav>
       </main>
 
       <Ticker items={news.data} />
