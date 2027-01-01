@@ -1,6 +1,6 @@
 # MCP Server
 
-> **Last updated:** 2026-10-19 · **Authors:** mridun-gupta & Devin (AI-assisted)
+> **Last updated:** 2027-01-01T14:35:59+05:30 · **Authors:** mridun-gupta, Devin & Claude (AI-assisted)
 
 
 Sitrep exposes a Model Context Protocol server at `POST {host}/mcp`

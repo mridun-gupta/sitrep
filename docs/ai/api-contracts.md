@@ -1,6 +1,6 @@
 # API Contracts
 
-> **Last updated:** 2026-10-19 · **Authors:** mridun-gupta & Devin (AI-assisted)
+> **Last updated:** 2027-01-01T14:35:59+05:30 · **Authors:** mridun-gupta, Devin & Claude (AI-assisted)
 
 `GET /api/v1/*` — JSON, CORS `*`, no auth for reads. All responses share the
 envelope:
