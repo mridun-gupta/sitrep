@@ -8,6 +8,7 @@ import {
   getNews,
   getSignals,
 } from '@/lib/sources/aggregator';
+import { matchesQuery } from '@/lib/search';
 import { SEVERITY_ORDER, type EventCategory, type Severity } from '@/lib/types';
 
 /**
@@ -35,7 +36,8 @@ const handler = createMcpHandler((server) => {
       title: 'Global events',
       description:
         'Normalised, geolocated global events (conflict, disasters, humanitarian, ' +
-        'infrastructure…). Aggregated from USGS, NASA EONET, ReliefWeb and GDELT.',
+        'infrastructure…). Aggregated from disaster, weather, outage, health, military ' +
+        'and news feeds; each event names its source.',
       inputSchema: {
         category: CATEGORIES.optional(),
         minSeverity: SEVERITIES.default('info'),
@@ -63,7 +65,7 @@ const handler = createMcpHandler((server) => {
       title: 'News wire',
       description:
         'Merged global news wire from curated RSS feeds and GDELT. Optionally ' +
-        'full-text filter with q.',
+        'filter titles and summaries with q (use a|b to match either).',
       inputSchema: {
         q: z.string().max(200).optional(),
         topic: CATEGORIES.optional(),
@@ -73,11 +75,10 @@ const handler = createMcpHandler((server) => {
     },
     async ({ q, topic, limit }) => {
       const news = await getNews();
-      const needle = q?.toLowerCase();
       const out = news.filter(
         (n) =>
           (!topic || n.topics.includes(topic as string)) &&
-          (!needle || n.title.toLowerCase().includes(needle)),
+          matchesQuery(q, n.title, n.summary),
       );
       return asText(out.slice(0, limit));
     },
@@ -129,7 +130,8 @@ const handler = createMcpHandler((server) => {
     {
       title: 'Tension signals',
       description:
-        'Localities with elevated negative-toned news coverage (GDELT-derived).',
+        'Tension points: GDELT news tone when available (`tone` set), otherwise ' +
+        'derived from the event mix.',
       inputSchema: { limit: z.number().min(1).max(100).default(25) },
       annotations: { readOnlyHint: true },
     },

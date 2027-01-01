@@ -1,6 +1,7 @@
 import { stableId } from '../geo';
 import type { EventCategory, Severity, SitrepEvent } from '../types';
 import { fetchJson } from './http';
+import { latestTime } from './time';
 
 /**
  * GDACS — Global Disaster Alert and Coordination System (UN/OCHA + EU JRC).
@@ -28,6 +29,7 @@ interface GdacsFeature {
     iscurrent?: string;
     country?: string;
     fromdate?: string;
+    todate?: string;
     datemodified?: string;
     source?: string;
     url?: { report?: string };
@@ -80,9 +82,8 @@ export async function fetchGdacs(): Promise<SitrepEvent[]> {
           undefined,
         url: p.url?.report,
         location: { lat, lon, name: p.country ?? p.name, country: p.country },
-        time: p.fromdate
-          ? new Date(p.fromdate).toISOString()
-          : new Date().toISOString(),
+        // Alerts stay current for weeks: date them by their latest update.
+        time: latestTime([p.fromdate, p.todate, p.datemodified]),
         tags: [type.tag, p.alertlevel ? `gdacs-${p.alertlevel.toLowerCase()}` : ''],
         metrics:
           p.severitydata?.severity !== undefined

@@ -18,6 +18,7 @@ import { fetchGdelt } from './gdelt';
 import { fetchIoda } from './ioda';
 import { fetchMarkets } from './markets';
 import { fetchNewsApi } from './newsapi';
+import { newsToEvents } from './news-events';
 import { fetchNwsAlerts } from './nws';
 import { fetchReliefWeb } from './reliefweb';
 import { fetchRss } from './rss';
@@ -124,6 +125,9 @@ export async function getEvents(): Promise<EventsBundle> {
         ...keyed,
       ]);
 
+      // After the fan-out above, so the shared GDELT fetch is already cached.
+      const wire = await getNews().catch(() => []);
+
       const keyedEvents = keyedResults.flatMap((r) => r?.data ?? []);
 
       const events = [
@@ -137,6 +141,7 @@ export async function getEvents(): Promise<EventsBundle> {
         ...(who ?? []),
         ...(gdelt?.events ?? []),
         ...keyedEvents,
+        ...newsToEvents(wire),
       ].sort((a, b) => b.time.localeCompare(a.time));
 
       return {

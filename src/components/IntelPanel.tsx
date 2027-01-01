@@ -45,7 +45,7 @@ export function IntelPanel({
       }
       bodyClassName="panel-in"
     >
-      {loading ? (
+      {loading && hotspots.length === 0 && signals.length === 0 ? (
         <RowSkeleton rows={6} />
       ) : tab === 'hotspots' ? (
         hotspots.length === 0 ? (

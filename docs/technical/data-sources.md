@@ -1,6 +1,6 @@
 # Data Sources
 
-> **Last updated:** 2026-10-19 · **Authors:** mridun-gupta & Devin (AI-assisted)
+> **Last updated:** 2026-12-28 23:05 IST · **Authors:** mridun-gupta, Devin & Claude (AI-assisted)
 
 Every source declares itself in `src/lib/sources/registry.ts` and reports live
 health on `/api/v1/sources` and the Sources drawer.
@@ -21,7 +21,8 @@ health on `/api/v1/sources` and the Sources drawer.
 | **RSS wires** | BBC World, Al Jazeera, Guardian, DW, France24, NPR, UN News, ReliefWeb updates, WHO, CISA advisories | Each feed's own TTL; we poll ≤ once/5min | Headline+link only; see each publisher's ToS |
 | **Markets** | CoinGecko crypto prices, stooq index closes | CoinGecko ~30/min free tier | Their respective terms |
 
-When GDELT is down/429'd, tension signals fall back to derivation from the
+Wire headlines that name a known place are also mapped as events (approximate
+position, tagged `headline`). When GDELT is down/429'd, tension signals fall back to derivation from the
 geolocated event mix (severity × category boost per ~2.5° cell) — the map
 layer never reads empty, and derived points carry no `tone` field. Military
 tracks are damped (×0.3) so routine patrols don't register as tension.

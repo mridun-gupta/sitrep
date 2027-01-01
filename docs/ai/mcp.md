@@ -1,6 +1,6 @@
 # MCP Server
 
-> **Last updated:** 2026-10-19 · **Authors:** mridun-gupta & Devin (AI-assisted)
+> **Last updated:** 2026-12-28 23:05 IST · **Authors:** mridun-gupta, Devin & Claude (AI-assisted)
 
 
 Sitrep exposes a Model Context Protocol server at `POST {host}/mcp`
@@ -24,7 +24,7 @@ Self-hosted/local: `"url": "http://localhost:3000/mcp"`.
 | Tool | Args | Returns |
 |---|---|---|
 | `sitrep_events` | `category?`, `minSeverity?`, `hours?` (≤168), `limit?` (≤200) | `SitrepEvent[]` |
-| `sitrep_news` | `q?`, `topic?`, `limit?` (≤100) | `NewsItem[]` |
+| `sitrep_news` | `q?` (title+summary, `a\|b` for either), `topic?`, `limit?` (≤100) | `NewsItem[]` |
 | `sitrep_earthquakes` | `minMag?`, `limit?` | `SitrepEvent[]` |
 | `sitrep_hotspots` | `limit?` (≤50) | Hotspot summaries + `topTitles` |
 | `sitrep_signals` | `limit?` (≤100) | `SignalPoint[]` |
