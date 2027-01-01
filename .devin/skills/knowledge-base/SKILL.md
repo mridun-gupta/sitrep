@@ -5,6 +5,8 @@ description: Maintain Sitrep's four-tier documentation — docs/ai (agent-facing
 
 # Knowledge Base — Sitrep docs discipline
 
+> **Last updated:** 2027-01-01T14:35:31+05:30 · **Authors:** mridun-gupta, Devin & Claude (AI-assisted)
+
 Four audiences, four doc sets. When the product changes, update whichever sets apply — a public API param touches all four; an internal refactor touches only `technical`.
 
 ## The four sets

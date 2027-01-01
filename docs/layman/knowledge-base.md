@@ -1,6 +1,6 @@
 # Knowledge base — docs/layman index
 
-> **Last updated:** 2026-10-19 · **Authors:** mridun-gupta & Devin (AI-assisted)
+> **Last updated:** 2027-01-01T14:35:31+05:30 · **Authors:** mridun-gupta, Devin & Claude (AI-assisted)
 
 Plain-language docs — no jargon. If a word confuses you, it's in `glossary.md`.
 

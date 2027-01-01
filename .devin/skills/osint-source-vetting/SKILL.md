@@ -5,6 +5,8 @@ description: Evaluate and integrate a new data source into Sitrep — reliabilit
 
 # OSINT Source Vetting — Sitrep
 
+> **Last updated:** 2027-01-01T14:35:31+05:30 · **Authors:** mridun-gupta, Devin & Claude (AI-assisted)
+
 A source is only as trustworthy as its integration. Follow this checklist before adding anything to `src/lib/sources/`.
 
 ## 1. Source evaluation (do this first)

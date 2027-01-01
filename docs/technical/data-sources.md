@@ -1,6 +1,6 @@
 # Data Sources
 
-> **Last updated:** 2026-12-28 23:05 IST · **Authors:** mridun-gupta, Devin & Claude (AI-assisted)
+> **Last updated:** 2027-01-01T14:35:31+05:30 · **Authors:** mridun-gupta, Devin & Claude (AI-assisted)
 
 Every source declares itself in `src/lib/sources/registry.ts` and reports live
 health on `/api/v1/sources` and the Sources drawer.

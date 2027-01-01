@@ -1,6 +1,6 @@
 # What's actually in it right now — in plain words
 
-> **Last updated:** 2026-10-19 · **Authors:** mridun-gupta & Devin (AI-assisted)
+> **Last updated:** 2027-01-01T14:35:31+05:30 · **Authors:** mridun-gupta, Devin & Claude (AI-assisted)
 
 Checked on 2026-10-19 against the live sources.
 

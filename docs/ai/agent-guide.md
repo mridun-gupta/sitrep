@@ -1,6 +1,6 @@
 # Sitrep — AI Agent Guide
 
-> **Last updated:** 2026-10-19 · **Authors:** mridun-gupta & Devin (AI-assisted)
+> **Last updated:** 2027-01-01T14:35:31+05:30 · **Authors:** mridun-gupta, Devin & Claude (AI-assisted)
 
 
 Machine-oriented documentation for LLMs and autonomous agents using Sitrep.
