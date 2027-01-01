@@ -15,7 +15,7 @@ const MAX_CELLS = 60;
 export async function fetchFirms(mapKey: string): Promise<SitrepEvent[]> {
   const url =
     `https://firms.modaps.eosdis.nasa.gov/api/area/csv/` +
-    `${encodeURIComponent(mapKey)}/VIIRS_SNPP_NRT/world/1`;
+    `${encodeURIComponent(mapKey)}/VIIRS_NOAA20_NRT/world/1`;
   const csv = await fetchText(url, { timeoutMs: 25_000 });
 
   const lines = csv.split('\n');
