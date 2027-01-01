@@ -6,7 +6,7 @@ description: Use when the user asks about current global events, conflicts,
   Sitrep OSINT console via MCP or REST — always cite the upstream source and
   never fabricate events.
 summary: Live global OSINT via the Sitrep console — events, hotspots, tension, briefs.
-version: 0.1.0
+version: 0.1.1
 tags: [osint, intelligence, news, geopolitics, monitoring]
 keywords: [osint, situation report, global events, conflict tracking, mcp]
 use_cases:
