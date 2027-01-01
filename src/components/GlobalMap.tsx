@@ -1,12 +1,13 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import * as maplibregl from 'maplibre-gl';
 import type { Map as MlMap, MapLayerMouseEvent, ErrorEvent as MlErrorEvent } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import type { HotspotSlim } from '@/lib/client-api';
 import type { SignalPoint, SitrepEvent } from '@/lib/types';
 import { ago } from '@/lib/format';
+import { useUrlState } from '@/lib/hooks';
 
 /**
  * GlobalMap — the console's hero surface.
@@ -140,11 +141,22 @@ export default function GlobalMap({
   const map = useRef<MlMap | null>(null);
   const [ready, setReady] = useState(false);
   const [styleError, setStyleError] = useState(false);
-  const [visible, setVisible] = useState<Record<LayerKey, boolean>>({
-    events: true,
-    signals: true,
-    hotspots: true,
-  });
+  // Switched-off layers are listed in the address, e.g. ?off=signals,hotspots
+  const [off, setOff] = useUrlState('off');
+  const visible = useMemo(() => {
+    const hidden = off.split(',');
+    return {
+      events: !hidden.includes('events'),
+      signals: !hidden.includes('signals'),
+      hotspots: !hidden.includes('hotspots'),
+    };
+  }, [off]);
+  const toggleLayer = (key: LayerKey) =>
+    setOff(
+      LAYERS.map((l) => l.key)
+        .filter((k) => (k === key ? visible[k] : !visible[k]))
+        .join(','),
+    );
 
   // ── Init once ────────────────────────────────────────────────────
   useEffect(() => {
@@ -245,7 +257,7 @@ export default function GlobalMap({
         layout: {
           'text-field': '{point_count_abbreviated}',
           'text-size': 10,
-          'text-font': ['Open Sans Semibold'],
+          'text-font': ['Montserrat Medium'],
         },
         paint: { 'text-color': '#e6eaf2' },
       });
@@ -380,7 +392,8 @@ export default function GlobalMap({
         {LAYERS.map((l) => (
           <button
             key={l.key}
-            onClick={() => setVisible((v) => ({ ...v, [l.key]: !v[l.key] }))}
+            onClick={() => toggleLayer(l.key)}
+            aria-pressed={visible[l.key]}
             className={`border px-2 py-1 font-mono text-xs tracking-wide backdrop-blur-sm transition-colors ${
               visible[l.key]
                 ? 'border-accent/60 bg-accent/15 text-accent'

@@ -8,7 +8,7 @@ import {
   type HotspotSlim,
   type SourceInfo,
 } from '@/lib/client-api';
-import { useLocalStorage, usePolling } from '@/lib/hooks';
+import { useLocalStorage, usePolling, useUrlState } from '@/lib/hooks';
 import type {
   MarketQuote,
   NewsItem,
@@ -42,7 +42,7 @@ export interface InitialData {
 
 export function Dashboard({ initial }: { initial: InitialData }) {
   const [statusOpen, setStatusOpen] = useState(false);
-  const [view, setView] = useState<View>('map'); // narrow screens only
+  const [view, setView] = useUrlState('view', 'map'); // narrow screens only
   const show = (v: View) => (view === v ? 'block' : 'hidden');
   const [flyTo, setFlyTo] = useState<{ lat: number; lon: number; zoom?: number } | null>(null);
 
@@ -110,10 +110,13 @@ export function Dashboard({ initial }: { initial: InitialData }) {
   const fly = useCallback((lat: number, lon: number, zoom = 4) => {
     setFlyTo({ lat, lon, zoom });
     setView('map');
-  }, []);
+  }, [setView]);
 
   return (
-    <div className="grid h-dvh grid-rows-[40px_minmax(0,1fr)_28px] bg-bg">
+    <div className="grid h-dvh grid-cols-[minmax(0,1fr)] grid-rows-[40px_minmax(0,1fr)_28px] bg-bg">
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
       <Header
         eventCount={events.data.length}
         degradedCount={degraded}
@@ -121,7 +124,7 @@ export function Dashboard({ initial }: { initial: InitialData }) {
       />
 
       {/* One set of panels: a three-column console on wide screens, tabs below. */}
-      <main className="flex min-h-0 flex-col lg:grid lg:grid-cols-[300px_minmax(0,1fr)_320px]">
+      <main id="main" tabIndex={-1} className="flex min-h-0 flex-col lg:grid lg:grid-cols-[300px_minmax(0,1fr)_320px]">
         <div className={`min-h-0 flex-1 border-edge lg:block lg:border-r ${show('wire')}`}>
           <NewsPanel
             items={news.data}
@@ -191,6 +194,7 @@ export function Dashboard({ initial }: { initial: InitialData }) {
         capabilities={sources.data.capabilities}
         watchlists={watchlists}
         onRemoveWatch={removeWatch}
+        onRestoreWatch={addWatch}
         synced={watchSynced}
       />
     </div>

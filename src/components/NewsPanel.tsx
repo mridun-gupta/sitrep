@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { timeAgo } from '@/lib/format';
+import { useUrlState } from '@/lib/hooks';
 import type { EventCategory, NewsItem } from '@/lib/types';
 import { Chip, Empty, Panel, RowSkeleton } from './ui';
 
@@ -26,15 +27,18 @@ export function NewsPanel({
   watchlists: WatchEntry[];
   onAddWatch: (label: string, query: string) => void;
 }) {
-  const [topic, setTopic] = useState<(typeof TOPICS)[number]>('all');
-  const [q, setQ] = useState('');
+  const [topic, setTopic] = useUrlState('topic', 'all');
+  const [q, setQ] = useUrlState('q');
+  // null while the save form is closed
+  const [watchName, setWatchName] = useState<string | null>(null);
+  const [hint, setHint] = useState('');
 
   const filtered = useMemo(() => {
     const needle = q.trim().toLowerCase();
     const terms = needle.split('|').map((t) => t.trim()).filter(Boolean);
     return items.filter(
       (n) =>
-        (topic === 'all' || n.topics.includes(topic)) &&
+        (topic === 'all' || n.topics.includes(topic as EventCategory)) &&
         (!needle ||
           terms.some((t) =>
             n.title.toLowerCase().includes(t) ||
@@ -50,10 +54,14 @@ export function NewsPanel({
       className="h-full"
       right={
         <input
+          type="search"
+          name="wire-filter"
+          aria-label="Filter headlines"
+          autoComplete="off"
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder="filter…"
-          className="h-6 w-32 border border-edge bg-transparent px-1.5 font-mono text-xs text-ink outline-none placeholder:text-ink-3 focus:border-accent/60"
+          placeholder="iran|cuba…"
+          className="h-6 w-32 border border-edge bg-transparent px-1.5 font-mono text-xs text-ink placeholder:text-ink-3 focus:border-accent/60"
         />
       }
       bodyClassName="panel-in"
@@ -71,7 +79,7 @@ export function NewsPanel({
             <Chip
               key={w.query}
               active={q === w.query}
-              onClick={() => setQ((cur) => (cur === w.query ? '' : w.query))}
+              onClick={() => setQ(q === w.query ? '' : w.query)}
             >
               ◇ {w.label}
             </Chip>
@@ -106,17 +114,53 @@ export function NewsPanel({
         </ul>
       )}
       <div className="sticky bottom-0 border-t border-edge bg-panel px-2 py-1">
-        <button
-          onClick={() => {
-            const label = prompt('Watch name:', q.slice(0, 40) || 'watch');
-            if (label && q.trim()) onAddWatch(label.trim(), q.trim());
-          }}
-          className="w-full font-mono text-xs text-ink-3 hover:text-accent"
-          disabled={!q.trim()}
-          title="Save the current filter as a watch"
-        >
-          + save filter as watch
-        </button>
+        {watchName === null ? (
+          <button
+            onClick={() => {
+              if (!q.trim()) setHint('Type a filter above first.');
+              else setWatchName(q.trim().slice(0, 40));
+            }}
+            className="w-full font-mono text-xs text-ink-3 hover:text-accent"
+          >
+            + save filter as watch
+          </button>
+        ) : (
+          <form
+            className="flex gap-1"
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (!q.trim()) setHint('Type a filter above first.');
+              else if (watchName.trim()) {
+                onAddWatch(watchName.trim(), q.trim());
+                setWatchName(null);
+              }
+            }}
+          >
+            <input
+              autoFocus
+              aria-label="Watch name"
+              name="watch-name"
+              autoComplete="off"
+              value={watchName}
+              onChange={(e) => setWatchName(e.target.value)}
+              onKeyDown={(e) => e.key === 'Escape' && setWatchName(null)}
+              className="min-w-0 flex-1 border border-edge bg-transparent px-1.5 font-mono text-xs text-ink"
+            />
+            <button type="submit" className="px-2 font-mono text-xs text-accent">
+              Save
+            </button>
+            <button
+              type="button"
+              onClick={() => setWatchName(null)}
+              className="px-2 font-mono text-xs text-ink-3"
+            >
+              Cancel
+            </button>
+          </form>
+        )}
+        <p role="status" className="font-mono text-xs text-sev-high empty:hidden">
+          {q.trim() ? '' : hint}
+        </p>
       </div>
     </Panel>
   );
