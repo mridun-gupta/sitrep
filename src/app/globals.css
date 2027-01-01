@@ -14,7 +14,7 @@
 
   --color-ink: #e6eaf2;
   --color-ink-2: #97a1b3;
-  --color-ink-3: #5d6678;
+  --color-ink-3: #838da1;
 
   --color-accent: #f0a92e;
   --color-accent-dim: #8a5f1b;
@@ -121,7 +121,7 @@ body {
   padding: 2px 6px;
 }
 .maplibregl-ctrl-attrib {
-  font-size: 10px;
+  font-size: 12px;
   background: rgb(7 9 13 / 0.7) !important;
   color: var(--color-ink-3) !important;
 }
@@ -141,5 +141,23 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .ticker-track, .live-dot, .panel-in {
     animation: none !important;
+  }
+}
+
+/* ── Touch and narrow screens: 44px targets, 16px inputs ────────── */
+button,
+a,
+input {
+  touch-action: manipulation;
+}
+@media (max-width: 1023px), (pointer: coarse) {
+  button,
+  input,
+  .maplibregl-ctrl-group button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  input {
+    font-size: 16px !important; /* stops iOS zooming in on focus */
   }
 }

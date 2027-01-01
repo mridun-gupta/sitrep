@@ -1,8 +1,9 @@
 'use client';
 
 import { X } from '@phosphor-icons/react';
+import { useEffect, useRef } from 'react';
 import type { Capabilities, SourceInfo } from '@/lib/client-api';
-import { timeAgo } from '@/lib/format';
+import { ago } from '@/lib/format';
 import type { WatchEntry } from './NewsPanel';
 
 const STATUS_COLOR = {
@@ -28,25 +29,38 @@ export function StatusDrawer({
   onRemoveWatch: (query: string) => void;
   synced: boolean;
 }) {
+  const ref = useRef<HTMLDialogElement>(null);
+
+  // showModal() gives focus trapping, Escape to close and focus return.
+  useEffect(() => {
+    if (open) ref.current?.showModal();
+  }, [open]);
+
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-black/50" onClick={onClose}>
-      <aside
-        className="scroll-slim h-full w-full max-w-sm overflow-y-auto border-l border-edge bg-panel"
-        onClick={(e) => e.stopPropagation()}
-      >
+    <dialog
+      ref={ref}
+      aria-labelledby="sources-title"
+      onClose={onClose}
+      onClick={(e) => e.target === e.currentTarget && onClose()}
+      className="scroll-slim fixed inset-y-0 right-0 left-auto m-0 h-full max-h-none w-full max-w-sm overflow-y-auto overscroll-contain border-l border-edge bg-panel p-0 text-ink backdrop:bg-black/50"
+    >
+      <div>
         <div className="flex h-10 items-center border-b border-edge px-3">
-          <span className="font-mono text-[10px] font-semibold tracking-[0.14em] text-ink-2 uppercase">
+          <h2
+            id="sources-title"
+            className="font-mono text-xs font-semibold tracking-[0.14em] text-ink-2 uppercase"
+          >
             Sources &amp; status
-          </span>
+          </h2>
           <button onClick={onClose} className="ml-auto text-ink-3 hover:text-ink" aria-label="Close">
             <X size={16} />
           </button>
         </div>
 
         <div className="border-b border-edge p-3">
-          <div className="mb-2 font-mono text-[10px] tracking-wide text-ink-3 uppercase">Capabilities</div>
-          <div className="flex gap-2 font-mono text-[10px]">
+          <div className="mb-2 font-mono text-xs tracking-wide text-ink-3 uppercase">Capabilities</div>
+          <div className="flex gap-2 font-mono text-xs">
             <span className={capabilities?.aiBriefs ? 'text-cat-economic' : 'text-ink-3'}>
               AI briefs: {capabilities?.aiBriefs ? 'on' : 'off'}
             </span>
@@ -54,14 +68,14 @@ export function StatusDrawer({
               supabase: {capabilities?.supabase ? 'on' : 'off'}
             </span>
           </div>
-          <p className="mt-2 text-[11px] leading-snug text-ink-3">
+          <p className="mt-2 text-xs leading-snug text-ink-3">
             Sitrep runs keyless by default. Optional env vars unlock AI briefs,
             persisted caches and cloud watchlist sync — see docs/technical.
           </p>
         </div>
 
         <div className="border-b border-edge">
-          <div className="px-3 pt-3 font-mono text-[10px] tracking-wide text-ink-3 uppercase">
+          <div className="px-3 pt-3 font-mono text-xs tracking-wide text-ink-3 uppercase">
             Data sources
           </div>
           <ul className="divide-y divide-edge/60">
@@ -81,14 +95,14 @@ export function StatusDrawer({
                   >
                     {s.label}
                   </a>
-                  <span className="font-mono text-[9px] text-ink-3 uppercase">{s.kind}</span>
-                  <span className="ml-auto font-mono text-[10px] text-ink-3">
+                  <span className="font-mono text-xs text-ink-3 uppercase">{s.kind}</span>
+                  <span className="ml-auto font-mono text-xs text-ink-3">
                     {s.health ? `${s.health.items} items · ${s.health.latencyMs}ms` : 'not polled yet'}
                   </span>
                 </div>
-                <p className="mt-0.5 text-[10.5px] leading-snug text-ink-3">{s.description}</p>
+                <p className="mt-0.5 text-xs leading-snug text-ink-3">{s.description}</p>
                 {s.health?.error && (
-                  <p className="mt-0.5 font-mono text-[9px] text-sev-high">err: {s.health.error}</p>
+                  <p className="mt-0.5 font-mono text-xs text-sev-high">err: {s.health.error}</p>
                 )}
               </li>
             ))}
@@ -96,11 +110,11 @@ export function StatusDrawer({
         </div>
 
         <div className="border-b border-edge p-3">
-          <div className="font-mono text-[10px] tracking-wide text-ink-3 uppercase">
+          <div className="font-mono text-xs tracking-wide text-ink-3 uppercase">
             Watchlist {synced ? '(cloud-synced)' : '(local)'}
           </div>
           {watchlists.length === 0 ? (
-            <p className="mt-1 text-[11px] text-ink-3">
+            <p className="mt-1 text-xs text-ink-3">
               No watches yet — type a filter in the wire panel and save it.
             </p>
           ) : (
@@ -108,12 +122,12 @@ export function StatusDrawer({
               {watchlists.map((w) => (
                 <li key={w.query} className="flex items-center gap-2">
                   <span className="text-[12px] text-ink">{w.label}</span>
-                  <code className="truncate font-mono text-[10px] text-ink-3">{w.query}</code>
+                  <code className="truncate font-mono text-xs text-ink-3">{w.query}</code>
                   <button
                     onClick={() => onRemoveWatch(w.query)}
-                    className="ml-auto font-mono text-[10px] text-ink-3 hover:text-cat-conflict"
+                    className="ml-auto font-mono text-xs text-ink-3 hover:text-cat-conflict"
                   >
-                    rm
+                    Remove
                   </button>
                 </li>
               ))}
@@ -121,17 +135,17 @@ export function StatusDrawer({
           )}
         </div>
 
-        <div className="p-3 text-[11px] leading-snug text-ink-3">
+        <div className="p-3 text-xs leading-snug text-ink-3">
           <p>
             SITREP is open source (AGPL-3.0). Public JSON API at{' '}
             <code className="font-mono text-ink-2">/api/v1</code>, MCP server for agents at{' '}
             <code className="font-mono text-ink-2">/mcp</code>.
           </p>
           <p className="mt-2">
-            Last checked {sources[0]?.health ? timeAgo(sources[0].health.checkedAt) + ' ago' : '—'}.
+            Last checked {sources[0]?.health ? ago(sources[0].health.checkedAt) : '—'}.
           </p>
         </div>
-      </aside>
-    </div>
+      </div>
+    </dialog>
   );
 }

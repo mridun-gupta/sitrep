@@ -22,12 +22,12 @@ export function Panel({
     <section
       className={`flex min-h-0 flex-col border border-edge bg-panel ${className}`}
     >
-      <header className="flex h-8 shrink-0 items-center gap-2 border-b border-edge px-3">
-        <span className="font-mono text-[10px] font-semibold tracking-[0.14em] text-ink-2 uppercase">
+      <header className="flex min-h-8 shrink-0 items-center gap-2 border-b border-edge px-3">
+        <span className="font-mono text-xs font-semibold tracking-[0.14em] text-ink-2 uppercase">
           {title}
         </span>
         {count !== undefined && (
-          <span className="font-mono text-[10px] text-ink-3">{count}</span>
+          <span className="font-mono text-xs text-ink-3">{count}</span>
         )}
         <span className="ml-auto flex items-center gap-2">{right}</span>
       </header>
@@ -71,7 +71,7 @@ const CAT_STYLE: Record<EventCategory, string> = {
 export function CategoryTag({ cat }: { cat: EventCategory }) {
   return (
     <span
-      className={`inline-block border px-1 font-mono text-[9px] tracking-wide uppercase ${CAT_STYLE[cat]}`}
+      className={`inline-block border px-1 font-mono text-xs tracking-wide uppercase ${CAT_STYLE[cat]}`}
     >
       {cat}
     </span>
@@ -90,7 +90,7 @@ export function Chip({
   return (
     <button
       onClick={onClick}
-      className={`h-6 border px-2 font-mono text-[10px] tracking-wide transition-colors ${
+      className={`h-6 border px-2 font-mono text-xs tracking-wide transition-colors ${
         active
           ? 'border-accent/60 bg-accent/10 text-accent'
           : 'border-edge text-ink-3 hover:border-edge-2 hover:text-ink-2'

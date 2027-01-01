@@ -9,6 +9,9 @@ this project adheres to [Semantic Versioning](https://semver.org).
 ## Unreleased
 
 ### Fixed (2027-01-01)
+- Text is larger and easier to read, and phone controls are big enough to tap.
+- The sources panel closes with Escape and works with the keyboard.
+- Clearer wording: "just now", "events", "1 failing" and "Remove".
 - NASA FIRMS now requests two days of data and accepts the larger file, so fires
   still show early in the UTC day.
 - NASA FIRMS fire detections now come from the NOAA-20 satellite. The previous

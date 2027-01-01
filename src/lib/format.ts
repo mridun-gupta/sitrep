@@ -11,6 +11,12 @@ export function timeAgo(iso: string, now = Date.now()): string {
   return `${d}d`;
 }
 
+/** timeAgo as a phrase: "just now" or "5m ago". */
+export function ago(iso: string, now = Date.now()): string {
+  const t = timeAgo(iso, now);
+  return t === 'now' ? 'just now' : `${t} ago`;
+}
+
 export function utcClock(now: number): string {
   return new Date(now).toISOString().slice(11, 19) + 'Z';
 }

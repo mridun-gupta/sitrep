@@ -6,7 +6,7 @@ import type { Map as MlMap, MapLayerMouseEvent, ErrorEvent as MlErrorEvent } fro
 import 'maplibre-gl/dist/maplibre-gl.css';
 import type { HotspotSlim } from '@/lib/client-api';
 import type { SignalPoint, SitrepEvent } from '@/lib/types';
-import { timeAgo } from '@/lib/format';
+import { ago } from '@/lib/format';
 
 /**
  * GlobalMap — the console's hero surface.
@@ -286,7 +286,7 @@ export default function GlobalMap({
           .setDOMContent(
             popupEl({
               title: String(p.title ?? ''),
-              meta: `${p.source ?? ''} · ${p.category ?? ''}/${p.severity ?? ''} · ${timeAgo(String(p.time))} ago` +
+              meta: `${p.source ?? ''} · ${p.category ?? ''}/${p.severity ?? ''} · ${ago(String(p.time))}` +
                 (p.place ? ` · ${p.place}` : ''),
               url: String(p.url ?? ''),
             }),
@@ -381,7 +381,7 @@ export default function GlobalMap({
           <button
             key={l.key}
             onClick={() => setVisible((v) => ({ ...v, [l.key]: !v[l.key] }))}
-            className={`border px-2 py-1 font-mono text-[10px] tracking-wide backdrop-blur-sm transition-colors ${
+            className={`border px-2 py-1 font-mono text-xs tracking-wide backdrop-blur-sm transition-colors ${
               visible[l.key]
                 ? 'border-accent/60 bg-accent/15 text-accent'
                 : 'border-edge bg-bg/70 text-ink-3 hover:text-ink-2'
@@ -395,8 +395,8 @@ export default function GlobalMap({
       {styleError && !ready && (
         <div className="absolute inset-0 z-10 flex items-center justify-center">
           <div className="border border-edge bg-panel px-4 py-3 text-center">
-            <p className="font-mono text-[11px] text-sev-high">BASEMAP UNAVAILABLE</p>
-            <p className="mt-1 font-mono text-[9px] text-ink-3">
+            <p className="font-mono text-xs text-sev-high">BASEMAP UNAVAILABLE</p>
+            <p className="mt-1 font-mono text-xs text-ink-3">
               map style could not be fetched — check network/CSP
             </p>
           </div>
