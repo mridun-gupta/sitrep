@@ -1,6 +1,6 @@
 # Feature Guide
 
-> **Last updated:** 2026-10-19 · **Authors:** mridun-gupta & Devin (AI-assisted)
+> **Last updated:** 2027-01-01T14:35:59+05:30 · **Authors:** mridun-gupta, Devin & Claude (AI-assisted)
 
 
 ## What Sitrep does, and how sure you should be of it

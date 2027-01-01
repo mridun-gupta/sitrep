@@ -1,5 +1,7 @@
 # Sitrep — Documentation
 
+> **Last updated:** 2027-01-01T14:35:59+05:30 · **Authors:** mridun-gupta, Devin & Claude (AI-assisted)
+
 Open-source OSINT situation-awareness console: live global events, merged
 news wire, cross-source hotspots, tension signals and situation briefs from
 free public feeds.

@@ -1,6 +1,6 @@
 # Security Model
 
-> **Last updated:** 2026-10-19 · **Authors:** mridun-gupta & Devin (AI-assisted)
+> **Last updated:** 2027-01-01T14:35:59+05:30 · **Authors:** mridun-gupta, Devin & Claude (AI-assisted)
 
 
 Sitrep is a **read-only intelligence surface** — the threat model is mostly
