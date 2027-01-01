@@ -9,6 +9,8 @@ this project adheres to [Semantic Versioning](https://semver.org).
 ## Unreleased
 
 ### Fixed (2027-01-01)
+- Phones get Map, Brief, Wire and Hotspots tabs instead of one long page.
+- Only one map and one news list are built, so the app uses less memory and data.
 - Text is larger and easier to read, and phone controls are big enough to tap.
 - The sources panel closes with Escape and works with the keyboard.
 - Clearer wording: "just now", "events", "1 failing" and "Remove".
