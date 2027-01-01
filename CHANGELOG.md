@@ -1,12 +1,16 @@
 # Changelog
 
-> **Last updated:** 2027-01-01T14:35:31+05:30 · **Authors:** mridun-gupta, Devin & Claude (AI-assisted)
+> **Last updated:** 2027-01-01T14:55:31+05:30 · **Authors:** mridun-gupta, Devin & Claude (AI-assisted)
 
 All notable changes to this project will be documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 this project adheres to [Semantic Versioning](https://semver.org).
 
 ## Unreleased
+
+### Fixed (2027-01-01)
+- NASA FIRMS fire detections now come from the NOAA-20 satellite. The previous
+  one, Suomi NPP, stopped delivering data, so the source returned nothing.
 
 ### Fixed (2026-12-28)
 - News headlines with a recognised place now appear as map events, so conflict
