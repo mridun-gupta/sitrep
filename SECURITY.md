@@ -1,5 +1,7 @@
 # Security Policy
 
+> **Last updated:** 2027-01-01T14:35:31+05:30 · **Authors:** mridun-gupta, Devin & Claude (AI-assisted)
+
 ## Supported versions
 
 | Version | Supported |

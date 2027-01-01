@@ -27,4 +27,8 @@ Open-source OSINT situation-awareness console. Next.js 16 + React 19 + Tailwind 
 - New sources follow `.devin/skills/osint-source-vetting/SKILL.md`; security changes run `.devin/skills/security-audit/SKILL.md`.
 - Deps: pinned/`^` only, ≥7 days mature — never `latest`/`*`.
 
-<!-- Last updated: 2026-10-19 — mridun-gupta & Devin (AI-assisted) -->
+<!-- Last updated: 2027-01-01T14:35:31+05:30 · Authors: mridun-gupta, Devin & Claude (AI-assisted) -->
+
+## File headers
+
+Every documentation file carries `Last updated` (ISO 8601 date and time with offset) and `Authors`, below its title. Refresh it whenever you edit the file. Code files carry no such header: git records both.

@@ -5,6 +5,8 @@ description: Audit this repository for security issues — secrets, injection, S
 
 # Security Audit — Sitrep
 
+> **Last updated:** 2027-01-01T14:35:31+05:30 · **Authors:** mridun-gupta, Devin & Claude (AI-assisted)
+
 A practical audit checklist tuned to this codebase's actual attack surface. Work through it in order; each item names *where to look*.
 
 ## 1. Secrets hygiene

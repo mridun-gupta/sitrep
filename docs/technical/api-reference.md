@@ -1,6 +1,6 @@
 # API Reference
 
-> **Last updated:** 2026-12-28 23:05 IST · **Authors:** mridun-gupta, Devin & Claude (AI-assisted)
+> **Last updated:** 2027-01-01T14:35:31+05:30 · **Authors:** mridun-gupta, Devin & Claude (AI-assisted)
 
 
 Base: `GET /api/v1`. Full machine-readable spec: `GET /api/v1/openapi.json`.
