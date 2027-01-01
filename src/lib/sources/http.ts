@@ -20,17 +20,17 @@ export class UpstreamError extends Error {
   }
 }
 
-async function readWithCap(res: Response): Promise<string> {
+async function readWithCap(res: Response, maxBytes: number): Promise<string> {
   const len = Number(res.headers.get('content-length') ?? 0);
-  if (len > MAX_BYTES) throw new UpstreamError(`response too large (${len}B)`, res.status);
+  if (len > maxBytes) throw new UpstreamError(`response too large (${len}B)`, res.status);
   const text = await res.text();
-  if (text.length > MAX_BYTES) throw new UpstreamError('response too large', res.status);
+  if (text.length > maxBytes) throw new UpstreamError('response too large', res.status);
   return text;
 }
 
 export async function fetchText(
   url: string,
-  opts: { timeoutMs?: number; headers?: Record<string, string> } = {},
+  opts: { timeoutMs?: number; headers?: Record<string, string>; maxBytes?: number } = {},
 ): Promise<string> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), opts.timeoutMs ?? DEFAULT_TIMEOUT);
@@ -42,7 +42,7 @@ export async function fetchText(
       cache: 'no-store',
     });
     if (!res.ok) throw new UpstreamError(`${res.status} ${res.statusText}`, res.status);
-    return await readWithCap(res);
+    return await readWithCap(res, opts.maxBytes ?? MAX_BYTES);
   } finally {
     clearTimeout(timer);
   }
