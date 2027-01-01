@@ -37,7 +37,7 @@ export function Ticker({ items }: { items: NewsItem[] }) {
             href={n.link}
             target="_blank"
             rel="noopener noreferrer"
-            className="mx-6 font-mono text-[10px] text-ink-2 hover:text-accent"
+            className="mx-6 font-mono text-xs text-ink-2 hover:text-accent"
           >
             <span className="text-ink-3">[{n.sourceLabel}]</span> {n.title}
           </a>

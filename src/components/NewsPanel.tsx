@@ -53,7 +53,7 @@ export function NewsPanel({
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="filter…"
-          className="h-5 w-24 border border-edge bg-transparent px-1.5 font-mono text-[10px] text-ink outline-none placeholder:text-ink-3 focus:border-accent/60"
+          className="h-6 w-32 border border-edge bg-transparent px-1.5 font-mono text-xs text-ink outline-none placeholder:text-ink-3 focus:border-accent/60"
         />
       }
       bodyClassName="panel-in"
@@ -94,7 +94,7 @@ export function NewsPanel({
               >
                 {n.title}
               </a>
-              <div className="mt-1 flex items-center gap-2 font-mono text-[10px] text-ink-3">
+              <div className="mt-1 flex flex-wrap items-center gap-x-2 font-mono text-xs text-ink-3">
                 <span className="text-ink-2">{n.sourceLabel}</span>
                 <span>{timeAgo(n.published)}</span>
                 {n.topics.slice(0, 2).map((t) => (
@@ -111,7 +111,7 @@ export function NewsPanel({
             const label = prompt('Watch name:', q.slice(0, 40) || 'watch');
             if (label && q.trim()) onAddWatch(label.trim(), q.trim());
           }}
-          className="w-full font-mono text-[10px] text-ink-3 hover:text-accent"
+          className="w-full font-mono text-xs text-ink-3 hover:text-accent"
           disabled={!q.trim()}
           title="Save the current filter as a watch"
         >

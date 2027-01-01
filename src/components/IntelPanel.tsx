@@ -34,7 +34,7 @@ export function IntelPanel({
             <button
               key={t}
               onClick={() => setTab(t)}
-              className={`px-1.5 font-mono text-[9px] tracking-wide uppercase ${
+              className={`px-1.5 font-mono text-xs tracking-wide uppercase ${
                 tab === t ? 'text-accent' : 'text-ink-3 hover:text-ink-2'
               }`}
             >
@@ -63,7 +63,7 @@ export function IntelPanel({
                     <span className="truncate text-[12px] text-ink">
                       {h.name || 'Unnamed region'}
                     </span>
-                    <span className="ml-auto font-mono text-[10px] text-accent">
+                    <span className="ml-auto font-mono text-xs text-accent">
                       {h.score}
                     </span>
                   </div>
@@ -77,7 +77,7 @@ export function IntelPanel({
                     {h.categories.slice(0, 3).map((c) => (
                       <CategoryTag key={c} cat={c} />
                     ))}
-                    <span className="font-mono text-[9px] text-ink-3">
+                    <span className="font-mono text-xs text-ink-3">
                       {h.eventCount} events · {h.sources.length} sources
                     </span>
                   </div>
@@ -98,7 +98,7 @@ export function IntelPanel({
               >
                 <div className="flex items-center gap-2">
                   <span className="truncate text-[12px] text-ink">{s.name}</span>
-                  <span className="ml-auto font-mono text-[10px] text-ink-2">
+                  <span className="ml-auto font-mono text-xs text-ink-2">
                     {s.weight.toFixed(0)}
                   </span>
                 </div>
@@ -133,13 +133,13 @@ export function MarketsPanel({ quotes, loading }: { quotes: MarketQuote[]; loadi
                 <tr key={m.symbol} className="border-b border-edge/50 last:border-0">
                   <td className="px-3 py-1.5">
                     <span className="text-[12px] text-ink">{m.symbol}</span>
-                    <span className="ml-1.5 hidden text-[10px] text-ink-3 xl:inline">{m.name}</span>
+                    <span className="ml-1.5 hidden text-xs text-ink-3 xl:inline">{m.name}</span>
                   </td>
-                  <td className="px-2 py-1.5 text-right font-mono text-[11px] text-ink-2">
+                  <td className="px-2 py-1.5 text-right font-mono text-xs text-ink-2">
                     {fmtPrice(m.price)}
                   </td>
                   <td
-                    className={`px-3 py-1.5 text-right font-mono text-[11px] ${
+                    className={`px-3 py-1.5 text-right font-mono text-xs ${
                       d.up === null ? 'text-ink-3' : d.up ? 'text-cat-economic' : 'text-cat-conflict'
                     }`}
                   >

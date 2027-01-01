@@ -1,6 +1,6 @@
 'use client';
 
-import { timeAgo } from '@/lib/format';
+import { ago } from '@/lib/format';
 import type { SitrepBrief } from '@/lib/types';
 import { Empty, Panel, RowSkeleton } from './ui';
 
@@ -23,7 +23,7 @@ export function BriefPanel({
         <>
           {brief && (
             <span
-              className={`font-mono text-[9px] tracking-wide uppercase ${
+              className={`font-mono text-xs tracking-wide uppercase ${
                 brief.mode === 'ai' ? 'text-accent' : 'text-ink-3'
               }`}
             >
@@ -32,7 +32,7 @@ export function BriefPanel({
           )}
           <button
             onClick={onRefresh}
-            className="font-mono text-[10px] text-ink-3 hover:text-accent"
+            className="font-mono text-xs text-ink-3 hover:text-accent"
             title="Regenerate"
           >
             ⟳
@@ -52,18 +52,18 @@ export function BriefPanel({
           <p className="text-[13px] leading-snug font-semibold text-ink">
             {brief.headline}
           </p>
-          <p className="mt-1 font-mono text-[10px] text-ink-3">
-            generated {timeAgo(brief.generatedAt)} ago
+          <p className="mt-1 font-mono text-xs text-ink-3">
+            generated {ago(brief.generatedAt)}
             {brief.mode === 'deterministic' && ' · rule-based summary'}
           </p>
           {brief.sections.map((s) => (
             <div key={s.title} className="mt-3">
-              <div className="font-mono text-[10px] font-semibold tracking-[0.12em] text-accent uppercase">
+              <div className="font-mono text-xs font-semibold tracking-[0.12em] text-accent uppercase">
                 {s.title}
               </div>
               <ul className="mt-1 space-y-1">
                 {s.points.map((p, i) => (
-                  <li key={i} className="flex gap-1.5 text-[11.5px] leading-snug text-ink-2">
+                  <li key={i} className="flex gap-1.5 text-xs leading-snug text-ink-2">
                     <span className="text-ink-3">›</span>
                     <span>{p}</span>
                   </li>
