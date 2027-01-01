@@ -1,6 +1,7 @@
-> **Last updated:** 2027-01-01T14:35:31+05:30 · **Authors:** mridun-gupta, Devin & Claude (AI-assisted)
-
 Contributor Covenant Code of Conduct
+
+> **Last updated:** 2027-01-01T16:22:21+05:30 · **Authors:** mridun-gupta, Devin & Claude (AI-assisted)
+
 Our Pledge
 We as members, contributors, and leaders pledge to make participation in our community a harassment-free experience for everyone, regardless of age, body size, visible or invisible disability, ethnicity, sex characteristics, gender identity and expression, level of experience, education, socio-economic status, nationality, personal appearance, race, caste, color, religion, or sexual identity and orientation.
 We pledge to act and interact in ways that contribute to an open, welcoming, diverse, inclusive, and healthy community.
