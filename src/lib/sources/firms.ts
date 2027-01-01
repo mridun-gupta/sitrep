@@ -15,8 +15,10 @@ const MAX_CELLS = 60;
 export async function fetchFirms(mapKey: string): Promise<SitrepEvent[]> {
   const url =
     `https://firms.modaps.eosdis.nasa.gov/api/area/csv/` +
-    `${encodeURIComponent(mapKey)}/VIIRS_NOAA20_NRT/world/1`;
-  const csv = await fetchText(url, { timeoutMs: 25_000 });
+    `${encodeURIComponent(mapKey)}/VIIRS_NOAA20_NRT/world/2`;
+  // Two days of the world feed: today's file is empty or partial for hours after
+  // 00:00 UTC. It runs well past the default 4 MB cap.
+  const csv = await fetchText(url, { timeoutMs: 25_000, maxBytes: 40 * 1024 * 1024 });
 
   const lines = csv.split('\n');
   const header = lines[0]?.split(',').map((h) => h.trim()) ?? [];
@@ -39,6 +41,7 @@ export async function fetchFirms(mapKey: string): Promise<SitrepEvent[]> {
     if (cur) {
       cur.n++;
       cur.maxFrp = Math.max(cur.maxFrp, frp);
+      if (iDate >= 0 && cols[iDate] > cur.day) cur.day = cols[iDate];
     } else {
       cells.set(key, { lat, lon, n: 1, maxFrp: frp, day: iDate >= 0 ? cols[iDate] : '' });
     }
