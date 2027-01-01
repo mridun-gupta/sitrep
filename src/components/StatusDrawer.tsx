@@ -1,10 +1,17 @@
 'use client';
 
 import { X } from '@phosphor-icons/react';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Capabilities, SourceInfo } from '@/lib/client-api';
 import { ago } from '@/lib/format';
 import type { WatchEntry } from './NewsPanel';
+
+/** Upstream errors in words a visitor can act on. */
+function plainError(error: string): string {
+  if (/429|too many/i.test(error)) return 'Rate-limited. It will be tried again shortly.';
+  if (/abort|timeout|timed out/i.test(error)) return 'Too slow to answer. It will be tried again.';
+  return 'Not responding. It will be tried again.';
+}
 
 const STATUS_COLOR = {
   ok: 'bg-cat-economic',
@@ -19,6 +26,7 @@ export function StatusDrawer({
   capabilities,
   watchlists,
   onRemoveWatch,
+  onRestoreWatch,
   synced,
 }: {
   open: boolean;
@@ -27,9 +35,11 @@ export function StatusDrawer({
   capabilities: Capabilities | null;
   watchlists: WatchEntry[];
   onRemoveWatch: (query: string) => void;
+  onRestoreWatch: (label: string, query: string) => void;
   synced: boolean;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const [removed, setRemoved] = useState<WatchEntry | null>(null);
 
   // showModal() gives focus trapping, Escape to close and focus return.
   useEffect(() => {
@@ -69,8 +79,8 @@ export function StatusDrawer({
             </span>
           </div>
           <p className="mt-2 text-xs leading-snug text-ink-3">
-            Sitrep runs keyless by default. Optional env vars unlock AI briefs,
-            persisted caches and cloud watchlist sync — see docs/technical.
+            Sitrep works without any accounts or keys. AI briefs and cloud sync are
+            optional extras.
           </p>
         </div>
 
@@ -97,12 +107,12 @@ export function StatusDrawer({
                   </a>
                   <span className="font-mono text-xs text-ink-3 uppercase">{s.kind}</span>
                   <span className="ml-auto font-mono text-xs text-ink-3">
-                    {s.health ? `${s.health.items} items · ${s.health.latencyMs}ms` : 'not polled yet'}
+                    {s.health ? `${s.health.items} items · ${s.health.latencyMs}ms` : 'not checked yet'}
                   </span>
                 </div>
                 <p className="mt-0.5 text-xs leading-snug text-ink-3">{s.description}</p>
                 {s.health?.error && (
-                  <p className="mt-0.5 font-mono text-xs text-sev-high">err: {s.health.error}</p>
+                  <p className="mt-0.5 font-mono text-xs text-sev-high">{plainError(s.health.error)}</p>
                 )}
               </li>
             ))}
@@ -115,7 +125,7 @@ export function StatusDrawer({
           </div>
           {watchlists.length === 0 ? (
             <p className="mt-1 text-xs text-ink-3">
-              No watches yet — type a filter in the wire panel and save it.
+              No watches yet. Type a filter in the Wire panel and save it.
             </p>
           ) : (
             <ul className="mt-2 space-y-1">
@@ -124,7 +134,11 @@ export function StatusDrawer({
                   <span className="text-[12px] text-ink">{w.label}</span>
                   <code className="truncate font-mono text-xs text-ink-3">{w.query}</code>
                   <button
-                    onClick={() => onRemoveWatch(w.query)}
+                    onClick={() => {
+                      setRemoved(w);
+                      onRemoveWatch(w.query);
+                    }}
+                    aria-label={`Remove ${w.label}`}
                     className="ml-auto font-mono text-xs text-ink-3 hover:text-cat-conflict"
                   >
                     Remove
@@ -132,6 +146,20 @@ export function StatusDrawer({
                 </li>
               ))}
             </ul>
+          )}
+          {removed && (
+            <p role="status" className="mt-2 text-xs text-ink-2">
+              Removed “{removed.label}”.{' '}
+              <button
+                onClick={() => {
+                  onRestoreWatch(removed.label, removed.query);
+                  setRemoved(null);
+                }}
+                className="text-accent underline"
+              >
+                Undo
+              </button>
+            </p>
           )}
         </div>
 

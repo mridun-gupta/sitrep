@@ -23,9 +23,9 @@ export function Panel({
       className={`flex min-h-0 flex-col border border-edge bg-panel ${className}`}
     >
       <header className="flex min-h-8 shrink-0 items-center gap-2 border-b border-edge px-3">
-        <span className="font-mono text-xs font-semibold tracking-[0.14em] text-ink-2 uppercase">
+        <h2 className="font-mono text-xs font-semibold tracking-[0.14em] text-ink-2 uppercase">
           {title}
-        </span>
+        </h2>
         {count !== undefined && (
           <span className="font-mono text-xs text-ink-3">{count}</span>
         )}
@@ -49,7 +49,9 @@ const SEV_COLOR: Record<Severity, string> = {
 export function SeverityDot({ sev, pulse = false }: { sev: Severity; pulse?: boolean }) {
   return (
     <span
-      className={`inline-block size-1.5 rounded-full ${SEV_COLOR[sev]} ${pulse && (sev === 'high' || sev === 'critical') ? 'live-dot' : ''}`}
+      role="img"
+      aria-label={`${sev} severity`}
+      className={`inline-block size-1.5 shrink-0 rounded-full ${SEV_COLOR[sev]} ${pulse && (sev === 'high' || sev === 'critical') ? 'live-dot' : ''}`}
       title={sev}
     />
   );
@@ -90,6 +92,7 @@ export function Chip({
   return (
     <button
       onClick={onClick}
+      aria-pressed={active}
       className={`h-6 border px-2 font-mono text-xs tracking-wide transition-colors ${
         active
           ? 'border-accent/60 bg-accent/10 text-accent'

@@ -18,9 +18,9 @@ export function Header({
     <header className="flex h-10 items-center gap-3 border-b border-edge bg-panel px-3">
       <div className="flex items-center gap-2">
         <Crosshair size={18} weight="bold" className="text-accent" />
-        <span className="font-mono text-sm font-semibold tracking-[0.22em] text-ink">
+        <h1 className="font-mono text-sm font-semibold tracking-[0.22em] text-ink">
           SITREP
-        </span>
+        </h1>
         <span className="hidden font-mono text-xs text-ink-3 sm:inline">
           GLOBAL INTELLIGENCE CONSOLE
         </span>

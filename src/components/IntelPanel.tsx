@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useUrlState } from '@/lib/hooks';
 import type { HotspotSlim } from '@/lib/client-api';
 import { fmtDelta, fmtPrice } from '@/lib/format';
 import type { MarketQuote, SignalPoint } from '@/lib/types';
@@ -19,14 +19,14 @@ export function IntelPanel({
   loading: boolean;
   onFlyTo: (lat: number, lon: number, zoom?: number) => void;
 }) {
-  const [tab, setTab] = useState<'hotspots' | 'signals'>('hotspots');
+  const [tab, setTab] = useUrlState('list', 'hotspots');
   const maxScore = hotspots[0]?.score ?? 1;
   const maxWeight = signals[0]?.weight ?? 1;
 
   return (
     <Panel
-      title={tab === 'hotspots' ? 'Convergence' : 'Tension index'}
-      count={tab === 'hotspots' ? hotspots.length : signals.length}
+      title={tab !== 'signals' ? 'Convergence' : 'Tension index'}
+      count={tab !== 'signals' ? hotspots.length : signals.length}
       className="h-full"
       right={
         <div className="flex gap-1">
@@ -34,6 +34,7 @@ export function IntelPanel({
             <button
               key={t}
               onClick={() => setTab(t)}
+              aria-pressed={tab === t}
               className={`px-1.5 font-mono text-xs tracking-wide uppercase ${
                 tab === t ? 'text-accent' : 'text-ink-3 hover:text-ink-2'
               }`}
@@ -47,7 +48,7 @@ export function IntelPanel({
     >
       {loading && hotspots.length === 0 && signals.length === 0 ? (
         <RowSkeleton rows={6} />
-      ) : tab === 'hotspots' ? (
+      ) : tab !== 'signals' ? (
         hotspots.length === 0 ? (
           <Empty>No cross-source convergence right now.</Empty>
         ) : (

@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 
 /** Poll an async fn on an interval; pauses when the tab is hidden. */
 export function usePolling<T>(
@@ -99,4 +99,36 @@ export function useLocalStorage<T>(key: string, initial: T) {
   );
 
   return [value, set, loaded] as const;
+}
+
+const URL_EVENT = 'sitrep:url';
+
+function subscribeUrl(onChange: () => void) {
+  window.addEventListener('popstate', onChange);
+  window.addEventListener(URL_EVENT, onChange);
+  return () => {
+    window.removeEventListener('popstate', onChange);
+    window.removeEventListener(URL_EVENT, onChange);
+  };
+}
+
+/** State kept in a query parameter, so refresh and shared links keep it.
+ *  The server renders the fallback; the address is applied after hydration. */
+export function useUrlState(key: string, fallback = '') {
+  const value = useSyncExternalStore(
+    subscribeUrl,
+    () => new URLSearchParams(window.location.search).get(key) ?? fallback,
+    () => fallback,
+  );
+  const set = useCallback(
+    (next: string) => {
+      const url = new URL(window.location.href);
+      if (next === fallback) url.searchParams.delete(key);
+      else url.searchParams.set(key, next);
+      window.history.replaceState(null, '', url);
+      window.dispatchEvent(new Event(URL_EVENT));
+    },
+    [key, fallback],
+  );
+  return [value, set] as const;
 }

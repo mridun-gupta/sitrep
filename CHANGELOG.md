@@ -9,6 +9,11 @@ this project adheres to [Semantic Versioning](https://semver.org).
 ## Unreleased
 
 ### Fixed (2027-01-01)
+- Keyboard and screen reader support: headings, skip link, labels, focus rings.
+- The headline ticker has a pause button.
+- Saving a watch no longer uses a browser pop-up, and removal can be undone.
+- Filters, tabs and map layers are kept in the address, so links keep them.
+- Dark scrollbars, a working map number font and plain-language source errors.
 - Phones get Map, Brief, Wire and Hotspots tabs instead of one long page.
 - Only one map and one news list are built, so the app uses less memory and data.
 - Text is larger and easier to read, and phone controls are big enough to tap.
