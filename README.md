@@ -1,5 +1,3 @@
-> **Last updated:** 2027-01-01T14:35:31+05:30 · **Authors:** mridun-gupta, Devin & Claude (AI-assisted)
-
 <!-- ═══════════════════════════ SITREP ═══════════════════════════ -->
 
 <p align="center">
@@ -7,6 +5,8 @@
 </p>
 
 <h1 align="center">SITREP</h1>
+
+> **Last updated:** 2027-01-01T16:22:21+05:30 · **Authors:** mridun-gupta, Devin & Claude (AI-assisted)
 
 <p align="center">
   <b>Open-source global situation awareness.</b><br/>
